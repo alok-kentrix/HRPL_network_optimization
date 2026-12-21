@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HRPL September 2026 - re-optimised on the rate card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>:root {
+  --dark: #10283A;
+  --light: #F5F8F9;
+  --alt: #E8F0F2;
+  --card: #FCFDFD;
+  --teal: #0B6E7E;
+  --amber: #B45309;
+  --ink: #14283A;
+  --body: #3E5161;
+  --muted: #5E7080;
+  --line: #C9D7DD;
+  --bar: #C9D7DD;
+  --onteal: #F2F8F9;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--light);
+  color: var(--body);
+  font-family: 'Inter', Arial, sans-serif;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+section.alt { background: var(--alt); }
+
+h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; color: var(--ink); margin: 0; }
+h2 { font-size: 60px; font-weight: 600; line-height: 1.1; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; margin: 0; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); }
+.small { font-size: 24px; color: var(--muted); line-height: 1.4; }
+.pos { color: var(--teal); font-weight: 600; }
+.neg { color: var(--amber); font-weight: 600; }
+
+/* footer: one pinned row */
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.footer p { font-size: 24px; color: var(--muted); }
+.footer .pg::after { content: counter(page); }
+
+/* cover */
+section.cover { background: var(--dark); justify-content: flex-end; gap: 36px; }
+.cover .eyebrow { color: #7FD3DE; }
+.cover h1 { font-size: 96px; font-weight: 600; line-height: 1.05; color: #F2F8F9; width: 1560px; }
+.cover .lead { font-size: 30px; color: #C3D6DD; width: 1440px; }
+.cover .by { font-size: 26px; color: #93AEB9; }
+.cover .stripe { position: absolute; left: 128px; top: 128px; width: 160px; height: 8px; background: #7FD3DE; border-radius: 4px; }
+
+/* month bars */
+.mrows { display: flex; flex-direction: column; gap: 22px; }
+.mrow { display: flex; align-items: center; gap: 28px; }
+.mlab { width: 200px; font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; font-size: 34px; font-weight: 600; color: var(--ink); }
+.track { width: 820px; }
+.bar { height: 56px; border-radius: 8px; background: var(--bar); }
+.bar.now { background: var(--teal); }
+.mval { width: 560px; font-size: 28px; color: var(--body); }
+.mval b { color: var(--ink); }
+
+/* cards */
+.cards { display: flex; gap: 28px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.card .big { font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1; color: var(--ink); white-space: nowrap; }
+.card .txt { font-size: 26px; line-height: 1.4; color: var(--body); }
+.card.win { background: var(--teal); border-color: var(--teal); }
+.card.win .tag, .card.win .big, .card.win .txt { color: var(--onteal); }
+
+/* tables */
+table { width: 100%; font-family: 'Inter', Arial, sans-serif; font-size: 26px; color: var(--ink); }
+table.compact { font-size: 24px; }
+tr.head { background: var(--alt); }
+section.alt tr.head { background: #D8E6EA; }
+tr.total { font-weight: 600; background: #EEF5F6; }
+th { font-weight: 600; color: var(--teal); }
+td.r, th.r { text-align: right; }
+td.now { color: var(--teal); font-weight: 600; }
+td.bad { color: var(--amber); font-weight: 600; }
+
+/* two columns */
+.two { display: flex; gap: 44px; }
+.two > div { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.two p { font-size: 26px; line-height: 1.45; }
+.two ul { margin: 0; padding-left: 32px; }
+.two li { font-size: 26px; line-height: 1.45; margin-bottom: 10px; color: var(--body); }
+
+/* statement band */
+.statement { background: var(--dark); border-radius: 16px; padding: 28px 40px; }
+.statement p { color: #E3EEF2; font-size: 28px; }
+.statement b { color: #FFFFFF; }
+
+/* list of nights */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 22px; padding: 6px 14px; border-radius: 8px; background: var(--card); border: 2px solid var(--line); color: var(--ink); }
+.chip.ch { border-color: var(--amber); }
+.rowlab { font-size: 24px; font-weight: 600; color: var(--ink); width: 240px; flex: none; padding-top: 8px; }
+.line { display: flex; gap: 20px; align-items: flex-start; }
+td.small, th.small { font-size: 22px; }
+table { border-collapse: collapse; }
+th, td { padding: 10px 16px; text-align: left; }
+td.r, th.r { text-align: right; }
+tr { border-bottom: 1px solid var(--line); }
+section.dense { gap: 22px; }
+.dense .chips { gap: 8px; }
+.dense .chip { font-size: 20px; padding: 4px 10px; }
+.dense .line { gap: 16px; }
+.dense .rowlab { font-size: 22px; padding-top: 4px; }
+
+html,body{margin:0;height:100%;background:#0d1b26;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;visibility:hidden}
+#stage>section.on{visibility:visible}#stage aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:8px;
+background:rgba(13,27,38,.85);font:14px Inter,Arial,sans-serif;color:#C3D6DD;z-index:5}
+#bar button,#bar a{background:#1c3a4f;color:#E3EEF2;border:0;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none}
+#notes{position:fixed;left:0;right:0;bottom:46px;max-height:32vh;overflow:auto;background:#F5F8F9;color:#14283A;
+font:15px/1.5 Inter,Arial,sans-serif;padding:14px 22px;display:none;z-index:4;border-top:3px solid #0B6E7E}
+</style></head><body>
+<div id="stage"><section id="cover" class="cover">
+<div class="stripe"></div>
+<p class="eyebrow">HRPL · Route optimisation · September 2026</p>
+<h1>September, re-optimised on the rate card</h1>
+<p class="lead">Every night planned again on HRPL’s December rate card, Mumbai and Bengaluru held to 330 / 630 cases and every truck within 345 / 638: what changed from the plan shared earlier, and what HRPL’s own dispatch does.</p>
+<p class="by">Prepared by Kentrix.ai · December 2026</p>
+<aside>Covers 31 August to 30 September 2026: 99 centre-nights across Mumbai, Bengaluru, Hyderabad and Ahmedabad. HRPL’s side is the dispatch already shared in September. Both sides are priced on HRPL’s December 2026 rate card. Spot and additional vehicles, and the one trip HRPL marked “Postponed”, are left out of both sides.</aside>
+</section>
+
+<section id="result">
+<p class="eyebrow">The result</p>
+<h2>₹6,47,020 saved on HRPL’s rate card, 3.26% of the month</h2>
+<div class="cards">
+<div class="card"><p class="tag">HRPL’s dispatch</p><p class="big">₹1.98 Cr</p><p class="txt">920 trips, 2,64,668 km</p></div>
+<div class="card"><p class="tag">Optimised plan</p><p class="big">₹1.92 Cr</p><p class="txt">887 trips, 2,58,925 km</p></div>
+<div class="card win"><p class="tag">Saving</p><p class="big">₹6,47,020</p><p class="txt">33 trips and 5,743 km fewer</p></div>
+</div>
+<div class="statement"><p>The plan shared earlier saves <b>₹5,92,953</b> on the same rate card with HRPL’s trucks priced as the trucks they are (₹6,33,297 as shared). Re-optimising 50 centre-nights moves it to <b>₹6,47,020</b>, every new plan inside the new limits; 3 Ahmedabad nights keep the earlier plan.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Saving = HRPL’s cost less the plan’s, night by night, centre by centre, on exactly the same stores and cases. The earlier figure is the September plan shared before, re-priced on the December rate card; it included one Mumbai trip on 7 September that HRPL marked “Postponed” (₹16,976 on HRPL’s side), which did not run and is now left out of both sides.</aside>
+</section>
+
+<section id="local-os" class="alt">
+<p class="eyebrow">Where the saving comes from</p>
+<h2>₹3,48,727 from local trips taken off the road, ₹2,98,293 from outstation kilometres</h2>
+<table class="compact">
+<tr class="head"><th style="width:18%">Centre</th><th class="r" style="width:18%">Local trips, HRPL → plan</th><th class="r" style="width:17%">Local saving (trips reduced)</th><th class="r" style="width:15%">Outstation km reduced</th><th class="r" style="width:17%">Outstation saving (km reduced)</th><th class="r" style="width:15%">Total</th></tr>
+<tr><td><b>Mumbai</b></td><td class="r">386 → 370</td><td class="r now">₹1,70,512</td><td class="r">2,358</td><td class="r now">₹1,46,396</td><td class="r">₹3,16,908</td></tr><tr><td><b>Bengaluru</b></td><td class="r">150 → 135</td><td class="r now">₹1,54,230</td><td class="r">-954</td><td class="r bad">−₹52,086</td><td class="r">₹1,02,144</td></tr><tr><td><b>Hyderabad</b></td><td class="r">63 → 62</td><td class="r now">₹10,151</td><td class="r">705</td><td class="r now">₹47,367</td><td class="r">₹57,518</td></tr><tr><td><b>Ahmedabad</b></td><td class="r">18 → 17</td><td class="r now">₹13,834</td><td class="r">2,209</td><td class="r now">₹1,56,616</td><td class="r">₹1,70,450</td></tr>
+<tr class="total"><td>All centres</td><td class="r">617 → 584</td><td class="r now">₹3,48,727</td><td class="r">4,318</td><td class="r now">₹2,98,293</td><td class="r">₹6,47,020</td></tr>
+</table>
+<div class="statement"><p>A city trip bills a flat fee however far it drives, so <b>the local saving is trucks taken off the road</b>. An outstation trip bills its kilometres, so <b>the outstation saving is kilometres not driven</b>. In Bengaluru the plan puts some city stores on trucks already leaving town: 15 city trips fewer (₹1,54,230) for 954 km more outstation (−₹52,086), net ₹1,02,144.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Local = every stop in the home city, billed the centre’s flat fee; outstation = any stop outside it, billed per km. Local saving = HRPL’s local cost less the plan’s (trips taken out x fee); outstation saving = HRPL’s outstation cost less the plan’s (a trip taken out saves exactly the kilometres it would have driven). A store can ride a local round on one side and an outstation truck on the other, so the two halves can move in opposite directions; together they make the saving. Outstation km: HRPL 2,06,228, plan 2,01,910. Night by night in the workbook’s Local-OS Sep sheet.</aside>
+</section>
+
+<section id="changes" class="alt">
+<p class="eyebrow">What changed</p>
+<h2>Same stores, same dispatch, stricter rules</h2>
+<table class="compact">
+<tr class="head"><th style="width:22%"></th><th style="width:39%">Plan shared earlier</th><th style="width:39%">Re-optimised plan</th></tr>
+<tr><td><b>Pricing</b></td><td>Lane rates, re-priced afterwards on the card</td><td class="now">Planned on the December rate card itself</td></tr>
+<tr><td><b>Mumbai and Bengaluru</b></td><td>330 (up to 345 to save a trip) / 638, as every centre</td><td class="now">330 (1109) and 630 (2515); at most 2 + 2 trucks a month above, never past 345 / 638</td></tr>
+<tr><td><b>Small truck (1109)</b></td><td>330; up to 345 to save a whole trip</td><td class="now">Hyderabad, Ahmedabad: 330; up to 345 to save a whole trip</td></tr>
+<tr><td><b>Large truck (2515)</b></td><td>638 (Ahmedabad 682 to 19 Sep, then 640)</td><td class="now">Hyderabad, Ahmedabad: 638; 3 Ahmedabad nights keep the earlier plan</td></tr>
+<tr><td><b>Corridors</b></td><td>13 trips carried two corridors</td><td class="now">One corridor per truck, every trip</td></tr>
+<tr><td><b>Hyderabad B596 / B606</b></td><td>Left out on 6 nights (no road distances)</td><td class="now">Planned on every night</td></tr>
+<tr><td><b>Trips left out</b></td><td>Hired and produce vehicles</td><td class="now">Also the 7 Sep “Postponed” trip, which never ran</td></tr>
+<tr><td><b>HRPL’s truck class</b></td><td>Read from each trip’s load</td><td class="now">Read from what each vehicle carried across September</td></tr>
+</table>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>HRPL’s side of each night is the dispatch already shared, unchanged, and priced the same way as the plan. A city trip bills the centre’s flat fee (Mumbai ₹10,657, Bengaluru ₹10,282, Hyderabad ₹10,151, Ahmedabad ₹13,834) whichever truck runs it; a trip with any stop outside the city bills the whole trip per km (1109 ₹65.77; 2515 ₹62.16 in Mumbai and Bengaluru, ₹69.34 in Hyderabad and Ahmedabad), never below the city fee. Nights HRPL asked to keep on its own routing (Ahmedabad 10, 12, 15 and 19 Sep; Bengaluru 11 Sep; Hyderabad 19 Sep) stay so.</aside>
+</section>
+
+<section id="pricing">
+<p class="eyebrow">How every trip is priced</p>
+<h2>HRPL’s rate card, applied the same way to both sides</h2>
+<table class="compact">
+<tr class="head"><th style="width:28%"></th><th class="r" style="width:18%">Mumbai</th><th class="r" style="width:18%">Bengaluru</th><th class="r" style="width:18%">Hyderabad</th><th class="r" style="width:18%">Ahmedabad</th></tr>
+<tr><td><b>City trip, flat (either truck)</b></td><td class="r">₹10,657</td><td class="r">₹10,282</td><td class="r">₹10,151</td><td class="r">₹13,834</td></tr>
+<tr><td><b>Leaving the city, 1109, per km</b></td><td class="r">₹65.77</td><td class="r">₹65.77</td><td class="r">₹65.77</td><td class="r">₹65.77</td></tr>
+<tr><td><b>Leaving the city, 2515, per km</b></td><td class="r">₹62.16</td><td class="r">₹62.16</td><td class="r">₹69.34</td><td class="r">₹69.34</td></tr>
+<tr><td><b>Small truck (1109), cases</b></td><td class="r">330; 2 a month up to 345</td><td class="r">330; 2 a month up to 345</td><td class="r">330; 345 to save a trip</td><td class="r">330; 345 to save a trip</td></tr>
+<tr><td><b>Big truck (2515), cases</b></td><td class="r">630; 2 a month up to 638</td><td class="r">630; 2 a month up to 638</td><td class="r">638</td><td class="r">638</td></tr>
+<tr><td><b>Stops per trip, at most</b></td><td class="r">8</td><td class="r">6</td><td class="r">9</td><td class="r">16</td></tr>
+</table>
+<div class="statement"><p>A trip with <b>any stop outside the city bills the whole trip per km</b>, never below that centre’s city fee. HRPL’s trips are priced exactly the same way, so the saving is routing, not pricing.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Rates from HRPL’s December 2026 rate card. HRPL’s mail gives ₹10,656 for a local trip; each centre’s own city fee is used here, as agreed (at ₹10,656 everywhere the saving changes by about ₹2,900 – see Points for HRPL). HRPL’s capacity table: 1109 budget 280, average 300, maximum 330; 2515 budget 580, average 600, maximum 630. Utilisation is read against the average. City = Mumbai Central, West and South, Navi Mumbai, Thane, Kalyan and Vasai for Mumbai (Boisar per km); Bengaluru, Hyderabad and Ahmedabad city for the other centres.</aside>
+</section>
+
+<section id="truck-class">
+<p class="eyebrow">HRPL’s truck class</p>
+<h2>HRPL’s trucks priced as the trucks they are</h2>
+<table class="compact">
+<tr class="head"><th style="width:28%">Centre</th><th class="r" style="width:24%">HRPL trips read again as a 2515</th><th class="r" style="width:24%">Of which leave the city</th><th class="r" style="width:24%">HRPL’s cost changes by</th></tr>
+<tr><td><b>Mumbai</b></td><td class="r">27</td><td class="r">9</td><td class="r">−₹33,806</td></tr><tr><td><b>Bengaluru</b></td><td class="r">31</td><td class="r">12</td><td class="r">−₹32,225</td></tr><tr><td><b>Hyderabad</b></td><td class="r">9</td><td class="r">4</td><td class="r">+₹16,680</td></tr><tr><td><b>Ahmedabad</b></td><td class="r">7</td><td class="r">2</td><td class="r">+₹2,699</td></tr>
+<tr class="total"><td>All centres</td><td class="r">74</td><td class="r">27</td><td class="r">−₹46,652</td></tr>
+</table>
+<div class="statement"><p>HRPL’s sheets do not say which truck ran a trip. <b>A vehicle that carried more than 405 cases on any night is a large truck on every night.</b> E.g. 7844, 7 Sep Bengaluru: 326 cases, 1,498 km – ₹98,550 as a small truck, ₹93,141 as the large truck it is.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>The class was read from the load: above 345 cases (330 on some nights) a large truck, a lighter trip leaving the city a small truck, a city round up to 405 cases a small truck. So a large truck on a light load was read, and priced, as a small one. A city trip bills the same flat fee on either truck; a trip leaving the city now bills the 2515 rate: ₹62.16/km in Mumbai and Bengaluru (below the 1109’s ₹65.77, so HRPL’s cost falls), ₹69.34 in Hyderabad and Ahmedabad (above it, so HRPL’s cost rises). Where the plan is HRPL’s own routing, its copy is priced the same way, so those nights still save nothing. Loads on 31 Aug and 1 Sep are not taken as proof (those sheets have no trip totals). Not changed: trips read as a large truck because they carried more than 345 cases, on a vehicle never seen above 405 – they may be small trucks loaded over their limit, but nothing proves either way. Every trip is in the workbook’s HRPL truck class sheet.</aside>
+</section>
+
+<section id="capped">
+<p class="eyebrow">Capped at 638</p>
+<h2>6 planned trucks were above 638: 3 re-planned within it, 3 kept</h2>
+<table>
+<tr class="head"><th style="width:16%">Night</th><th style="width:18%">Centre</th><th class="r" style="width:18%">Earlier load</th><th class="r" style="width:20%">Heaviest now</th><th style="width:28%">How</th></tr>
+<tr><td>2 Sep</td><td>Mumbai</td><td class="r bad">639</td><td class="r now">603</td><td>re-planned, 18 trucks</td></tr><tr><td>5 Sep</td><td>Ahmedabad</td><td class="r bad">647</td><td class="r bad">647</td><td>earlier plan kept (limit then 682)</td></tr><tr><td>8 Sep</td><td>Ahmedabad</td><td class="r bad">680</td><td class="r now">612</td><td>re-planned, 3 trucks</td></tr><tr><td>11 Sep</td><td>Ahmedabad</td><td class="r bad">653</td><td class="r bad">653</td><td>earlier plan kept (limit then 682)</td></tr><tr><td>17 Sep</td><td>Ahmedabad</td><td class="r bad">677</td><td class="r now">631</td><td>re-planned, 3 trucks</td></tr><tr><td>24 Sep</td><td>Ahmedabad</td><td class="r bad">640</td><td class="r bad">640</td><td>earlier plan kept (limit then 640)</td></tr>
+</table>
+<div class="statement"><p><b>Kept as planned earlier:</b> 5 Sep Ahmedabad (647 cases); 11 Sep Ahmedabad (653 cases); 24 Sep Ahmedabad (640 cases). Within 638 each would need an extra truck on a long lane and fall below HRPL’s own cost, so the earlier plan stays, re-priced.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Ahmedabad’s plans up to 19 September were built to the 682-case limit then in force, and to 640 after it; Mumbai’s 2 September plan had one truck at 639. Each of these nights was planned again with 638 as a hard limit for every large truck. Where that plan cost more than HRPL’s own dispatch because an extra truck was needed, the earlier plan is kept as planned and re-priced; on those nights HRPL’s own heaviest truck carried a similar load (5 Sep 647 cases; 11 Sep 653 cases; 24 Sep 640 cases). Heaviest planned large truck by centre: Mumbai 632 · Bengaluru 638 · Hyderabad 621 · Ahmedabad 653 cases.</aside>
+</section>
+
+<section id="mumbai-bengaluru" class="alt">
+<p class="eyebrow">Mumbai and Bengaluru</p>
+<h2>Held to 330 / 630, with at most two trucks a month above each</h2>
+<table class="compact">
+<tr class="head"><th style="width:19%"></th><th class="r" style="width:13.5%">Earlier plan: small above 330</th><th class="r" style="width:13.5%">Earlier plan: large above 630</th><th class="r" style="width:13.5%">Now: small above 330</th><th class="r" style="width:13.5%">Now: large above 630</th><th class="r" style="width:13.5%">HRPL: small above 330</th><th class="r" style="width:13.5%">HRPL: large above 630</th></tr>
+<tr><td><b>Mumbai</b></td><td class="r bad">2</td><td class="r bad">15</td><td class="r now">2</td><td class="r now">2</td><td class="r">41</td><td class="r">5</td></tr><tr><td><b>Bengaluru</b></td><td class="r bad">17</td><td class="r bad">8</td><td class="r now">0</td><td class="r now">2</td><td class="r">4</td><td class="r">6</td></tr>
+</table>
+<div class="statement"><p><b>Allowance used:</b> 2 Sep Mumbai: small truck 333 cases; 4 Sep Mumbai: small truck 334 cases; 21 Sep Mumbai: large truck 632 cases; 29 Sep Mumbai: large truck 632 cases; 17 Sep Bengaluru: large truck 635 cases; 30 Sep Bengaluru: large truck 638 cases. No truck goes past 345 or 638.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>For Mumbai and Bengaluru every planned small truck carries at most 330 cases and every large truck at most 630. In the whole of September at most two small and two large trucks per centre go above that, and only where it saves a truck; none goes past 345 or 638. The earlier plan worked to 345 / 638 here, as at the other centres. HRPL’s own trucks are read on the class each vehicle number shows across September.</aside>
+</section>
+
+<section id="strict" class="alt">
+<p class="eyebrow">What the plan holds to</p>
+<h2>Every planned truck keeps every rule, except 3 Ahmedabad trucks kept from the earlier plan</h2>
+<table class="compact">
+<tr class="head"><th style="width:46%">Rule</th><th class="r" style="width:27%">Planned trips breaking it</th><th class="r" style="width:27%">HRPL trips breaking it</th></tr>
+<tr><td><b>Large truck at most 638 cases</b></td><td class="r bad">3</td><td class="r bad">9</td></tr>
+<tr><td><b>Small truck at most 345 cases</b></td><td class="r now">0</td><td class="r bad">23</td></tr>
+<tr><td><b>Mumbai, Bengaluru: above 330 / 630</b> (2 + 2 a month allowed)</td><td class="r now">6 of 8 allowed</td><td class="r bad">56</td></tr><tr><td><b>One delivery corridor per truck</b></td><td class="r now">0</td><td class="r bad">18</td></tr>
+<tr><td><b>Within the stop ceiling</b></td><td class="r now">0</td><td class="r ">0</td></tr>
+<tr><td><b>Every order delivered in full</b></td><td class="r now">0</td><td class="r">–</td></tr>
+</table>
+<div class="statement"><p><b>Mumbai and Bengaluru use 6 of their 8 allowed trucks above 330 / 630.</b> Elsewhere 1 small trucks carry 331–345 and 3 large trucks 631–638, within the Hyderabad and Ahmedabad limits. Every one is in the workbook.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Out of 887 planned trips and 920 HRPL trips. The stop ceiling is 8 stops in Mumbai, 6 in Bengaluru, 9 in Hyderabad and 16 in Ahmedabad. A store goes only on a vehicle HRPL’s deployment sheet allows; where HRPL itself ran a small-truck store on a load only a large truck can carry, the large truck is allowed for it, as in the plan shared earlier. Mumbai and Bengaluru do not write the truck class: a vehicle number that carried more than 405 cases on any September night is read as a large truck on every night, otherwise a city round is read as a small truck.</aside>
+</section>
+
+<section id="hrpl">
+<p class="eyebrow">HRPL’s own dispatch</p>
+<h2>32 of HRPL’s 920 trips ran above 345 / 638 cases</h2>
+<table class="compact">
+<tr class="head"><th style="width:18%">Centre</th><th class="r" style="width:12%">Trips</th><th class="r" style="width:15%">1109 above 330</th><th class="r" style="width:15%">1109 above 345</th><th class="r" style="width:15%">2515 above 630</th><th class="r" style="width:13%">2515 above 638</th><th class="r" style="width:12%">Heaviest</th></tr>
+<tr><td><b>Mumbai</b></td><td class="r">510</td><td class="r">41</td><td class="r">21</td><td class="r">5</td><td class="r">3</td><td class="r">662</td></tr><tr><td><b>Bengaluru</b></td><td class="r">247</td><td class="r">4</td><td class="r">2</td><td class="r">6</td><td class="r">3</td><td class="r">729</td></tr><tr><td><b>Hyderabad</b></td><td class="r">86</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">609</td></tr><tr><td><b>Ahmedabad</b></td><td class="r">77</td><td class="r">0</td><td class="r">0</td><td class="r">4</td><td class="r">3</td><td class="r">653</td></tr>
+<tr class="total"><td>All centres</td><td class="r">920</td><td class="r">45</td><td class="r">23</td><td class="r">15</td><td class="r">9</td><td class="r">729</td></tr>
+</table>
+<div class="statement"><p>The plan works to <b>345 / 638</b> at every centre: 3 planned trucks go above them, all kept from the earlier Ahmedabad plan. Against HRPL’s own table (330 / 630), HRPL ran 60 trips above it and the plan 13.</p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>HRPL’s capacity table (December 2026) sets a maximum of 330 cases on a 1109 and 630 on a 2515; for this round the plan works to 330 on a 1109 with up to 345 where it saves a trip, and 638 on a 2515. “Above 345” and “above 638” are included in “above 330” and “above 630”. The plan’s trips above 330 / 630 are 3 small trucks at 331–345 and 7 large trucks at 631–638, plus 3 Ahmedabad trucks kept from the earlier plan. HRPL’s trips also mix corridors on 18 trips and exceed the stop ceiling on 0. On 37 centre-nights HRPL loaded at least one truck above 330 / 630.</aside>
+</section>
+
+<section id="heaviest" class="alt">
+<p class="eyebrow">HRPL’s heaviest loads</p>
+<h2>9 HRPL trucks carried more than 638 cases</h2>
+<table class="compact">
+<tr class="head"><th style="width:14%">Night</th><th style="width:16%">Centre</th><th style="width:22%">Vehicle</th><th class="r" style="width:12%">Cases</th><th style="width:36%">Area</th></tr>
+<tr><td>31 Aug</td><td>Bengaluru</td><td>2021</td><td class="r bad">679</td><td>Chennai</td></tr><tr><td>5 Sep</td><td>Ahmedabad</td><td>MH46BF7743</td><td class="r bad">647</td><td>Baroda</td></tr><tr><td>11 Sep</td><td>Ahmedabad</td><td>MH46BM4553</td><td class="r bad">653</td><td>Indore</td></tr><tr><td>18 Sep</td><td>Bengaluru</td><td>7431</td><td class="r bad">729</td><td>Chennai</td></tr><tr><td>18 Sep</td><td>Mumbai</td><td>MH46BF8331</td><td class="r bad">648</td><td>Pune · Chakan · Ahmednagar</td></tr><tr><td>21 Sep</td><td>Bengaluru</td><td>7431</td><td class="r bad">723</td><td>Chennai</td></tr><tr><td>24 Sep</td><td>Ahmedabad</td><td>MH46BM0275</td><td class="r bad">640</td><td>Bhuj</td></tr><tr><td>26 Sep</td><td>Mumbai</td><td>MH46BF0775</td><td class="r bad">641</td><td>Pune</td></tr><tr><td>26 Sep</td><td>Mumbai</td><td>MH46BF0322</td><td class="r bad">662</td><td>Pune</td></tr>
+</table>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>These loads are beyond the 638-case limit the plan works to; the two above 700 are beyond any truck in the fleet, which HRPL should confirm.</aside>
+</section>
+
+<section id="centres">
+<p class="eyebrow">By centre</p>
+<h2>Where the saving comes from</h2>
+<table class="compact">
+<tr class="head"><th style="width:18%">Centre</th><th class="r" style="width:10%">Nights</th><th class="r" style="width:17%">Earlier saving</th><th class="r" style="width:17%">Now</th><th class="r" style="width:10%">%</th><th class="r" style="width:14%">Re-optimised</th><th class="r" style="width:14%">Unchanged</th></tr>
+<tr><td><b>Mumbai</b></td><td class="r">27</td><td class="r">₹2,55,835</td><td class="r now">₹3,16,908</td><td class="r">4.0%</td><td class="r">21</td><td class="r">6</td></tr><tr><td><b>Bengaluru</b></td><td class="r">26</td><td class="r">₹82,887</td><td class="r now">₹1,02,144</td><td class="r">1.6%</td><td class="r">17</td><td class="r">6</td></tr><tr><td><b>Hyderabad</b></td><td class="r">20</td><td class="r">₹88,362</td><td class="r now">₹57,518</td><td class="r">2.0%</td><td class="r">5</td><td class="r">12</td></tr><tr><td><b>Ahmedabad</b></td><td class="r">26</td><td class="r">₹1,65,869</td><td class="r now">₹1,70,450</td><td class="r">6.6%</td><td class="r">7</td><td class="r">19</td></tr>
+<tr class="total"><td>All centres</td><td class="r">99</td><td class="r">₹5,92,953</td><td class="r now">₹6,47,020</td><td class="r">3.3%</td><td class="r">50</td><td class="r">43</td></tr>
+</table>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Earlier saving = the plan shared before, re-priced on the December rate card, with HRPL’s trucks priced as the trucks they are (₹6,33,297 as shared). % = saving as a share of HRPL’s cost at that centre. 6 centre-night(s) run on HRPL’s own routing because no plan within the rules is cheaper; they save nothing and are counted in neither “re-optimised” nor “unchanged”.</aside>
+</section>
+
+<section id="review" class="alt dense">
+<p class="eyebrow">Nights that changed</p>
+<h2>56 centre-nights changed from the plan shared earlier</h2>
+<div class="line"><p class="rowlab">Earlier plan mixed corridors (8)</p><div class="chips"><span class="chip ch">31 Aug Mumbai</span><span class="chip ch">1 Sep Mumbai</span><span class="chip ch">4 Sep Bengaluru</span><span class="chip ch">5 Sep Mumbai</span><span class="chip ch">11 Sep Mumbai</span><span class="chip ch">12 Sep Hyderabad</span><span class="chip ch">17 Sep Mumbai</span><span class="chip ch">18 Sep Bengaluru</span></div></div><div class="line"><p class="rowlab">Earlier plan above 330 / 630 (Mumbai, Bengaluru) (16)</p><div class="chips"><span class="chip ch">31 Aug Bengaluru</span><span class="chip ch">2 Sep Bengaluru</span><span class="chip ch">4 Sep Mumbai</span><span class="chip ch">8 Sep Mumbai</span><span class="chip ch">9 Sep Bengaluru</span><span class="chip ch">10 Sep Bengaluru</span><span class="chip ch">15 Sep Mumbai</span><span class="chip ch">16 Sep Mumbai</span><span class="chip ch">16 Sep Bengaluru</span><span class="chip ch">18 Sep Mumbai</span><span class="chip ch">21 Sep Bengaluru</span><span class="chip ch">22 Sep Mumbai</span><span class="chip ch">23 Sep Mumbai</span><span class="chip ch">25 Sep Bengaluru</span><span class="chip ch">28 Sep Bengaluru</span><span class="chip ch">30 Sep Bengaluru</span></div></div><div class="line"><p class="rowlab">Cheaper on the rate card (20)</p><div class="chips"><span class="chip ch">1 Sep Ahmedabad</span><span class="chip ch">2 Sep Ahmedabad</span><span class="chip ch">3 Sep Mumbai</span><span class="chip ch">7 Sep Bengaluru</span><span class="chip ch">7 Sep Ahmedabad</span><span class="chip ch">8 Sep Bengaluru</span><span class="chip ch">9 Sep Mumbai</span><span class="chip ch">12 Sep Bengaluru</span><span class="chip ch">17 Sep Bengaluru</span><span class="chip ch">17 Sep Hyderabad</span><span class="chip ch">19 Sep Mumbai</span><span class="chip ch">19 Sep Bengaluru</span><span class="chip ch">21 Sep Mumbai</span><span class="chip ch">21 Sep Hyderabad</span><span class="chip ch">25 Sep Mumbai</span><span class="chip ch">26 Sep Bengaluru</span><span class="chip ch">26 Sep Ahmedabad</span><span class="chip ch">28 Sep Ahmedabad</span><span class="chip ch">29 Sep Mumbai</span><span class="chip ch">30 Sep Mumbai</span></div></div><div class="line"><p class="rowlab">Earlier plan above 638 (3)</p><div class="chips"><span class="chip ch">2 Sep Mumbai</span><span class="chip ch">8 Sep Ahmedabad</span><span class="chip ch">17 Sep Ahmedabad</span></div></div><div class="line"><p class="rowlab">HRPL’s own routing kept (6)</p><div class="chips"><span class="chip ch">3 Sep Bengaluru</span><span class="chip ch">11 Sep Hyderabad</span><span class="chip ch">15 Sep Bengaluru</span><span class="chip ch">15 Sep Hyderabad</span><span class="chip ch">18 Sep Hyderabad</span><span class="chip ch">29 Sep Bengaluru</span></div></div><div class="line"><p class="rowlab">Stores added or removed (3)</p><div class="chips"><span class="chip ch">7 Sep Mumbai</span><span class="chip ch">7 Sep Hyderabad</span><span class="chip ch">8 Sep Hyderabad</span></div></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Each changed night’s reason is in the workbook (“Changes vs earlier plan”) and in its own plan page. A night keeps the earlier plan when that plan still keeps every rule and no new plan is cheaper by ₹1,000 or more.</aside>
+</section>
+
+<section id="unchanged" class="dense">
+<p class="eyebrow">Nights that did not change</p>
+<h2>43 centre-nights keep the plan shared earlier</h2>
+<div class="line"><p class="rowlab">Mumbai (6)</p><div class="chips"><span class="chip">10 Sep</span><span class="chip">12 Sep</span><span class="chip">13 Sep</span><span class="chip">24 Sep</span><span class="chip">26 Sep</span><span class="chip">28 Sep</span></div></div><div class="line"><p class="rowlab">Bengaluru (6)</p><div class="chips"><span class="chip">1 Sep</span><span class="chip">5 Sep</span><span class="chip">11 Sep</span><span class="chip">22 Sep</span><span class="chip">23 Sep</span><span class="chip">24 Sep</span></div></div><div class="line"><p class="rowlab">Hyderabad (12)</p><div class="chips"><span class="chip">9 Sep</span><span class="chip">10 Sep</span><span class="chip">16 Sep</span><span class="chip">19 Sep</span><span class="chip">22 Sep</span><span class="chip">23 Sep</span><span class="chip">24 Sep</span><span class="chip">25 Sep</span><span class="chip">26 Sep</span><span class="chip">28 Sep</span><span class="chip">29 Sep</span><span class="chip">30 Sep</span></div></div><div class="line"><p class="rowlab">Ahmedabad (19)</p><div class="chips"><span class="chip">31 Aug</span><span class="chip">3 Sep</span><span class="chip">4 Sep</span><span class="chip ch">5 Sep *</span><span class="chip">9 Sep</span><span class="chip">10 Sep</span><span class="chip ch">11 Sep *</span><span class="chip">12 Sep</span><span class="chip">15 Sep</span><span class="chip">16 Sep</span><span class="chip">18 Sep</span><span class="chip">19 Sep</span><span class="chip">21 Sep</span><span class="chip">22 Sep</span><span class="chip">23 Sep</span><span class="chip ch">24 Sep *</span><span class="chip">25 Sep</span><span class="chip">29 Sep</span><span class="chip">30 Sep</span></div></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Same trips, same loads and same sequence as the plan shared earlier; only the prices follow the rate card. These include the six nights HRPL asked to keep on its own routing. Marked *: Ahmedabad nights where a plan within 638 cases would need an extra truck and cost more than HRPL’s own dispatch, so the earlier plan is kept as planned.</aside>
+</section>
+
+<section id="limits">
+<p class="eyebrow">What holding the limits costs</p>
+<h2>5 centre-nights where the plan within the rules costs more</h2>
+<table class="compact">
+<tr class="head"><th style="width:16%">Night</th><th style="width:18%">Centre</th><th class="r" style="width:20%">Saving</th><th style="width:46%">Why</th></tr>
+<tr><td>31 Aug</td><td>Bengaluru</td><td class="r bad">−₹29,288</td><td>HRPL truck at 679 cases (limit 630)</td></tr><tr><td>18 Sep</td><td>Mumbai</td><td class="r bad">−₹574</td><td>HRPL truck at 648 cases (limit 630); HRPL truck at 341 cases (limit 330)</td></tr><tr><td>18 Sep</td><td>Bengaluru</td><td class="r bad">−₹47,189</td><td>HRPL truck at 729 cases (limit 630)</td></tr><tr><td>21 Sep</td><td>Bengaluru</td><td class="r bad">−₹18</td><td>HRPL truck at 723 cases (limit 630)</td></tr><tr><td>26 Sep</td><td>Mumbai</td><td class="r bad">−₹12,617</td><td>HRPL truck at 662 cases (limit 630); HRPL truck at 641 cases (limit 630); 1 HRPL truck mixing corridors</td></tr>
+</table>
+<div class="statement"><p>On these nights HRPL’s own trucks break a rule the plan keeps, so the plan cannot copy them. <b>The difference is counted against the saving in full.</b></p></div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Where HRPL’s own routing keeps every rule and no plan is cheaper, HRPL’s routing is kept and the night saves nothing; these nights are different, because HRPL’s routing itself breaks a rule.</aside>
+</section>
+
+<section id="points-1">
+<p class="eyebrow">Points for HRPL to confirm · 1 of 2</p>
+<h2>What we assumed, and what it does to the figures</h2>
+<table class="compact">
+<tr class="head"><th style="width:62%">Point</th><th style="width:38%">Effect</th></tr>
+<tr><td>Local trip fee: each centre’s own (HRPL’s mail: ₹10,656)</td><td>Saving at ₹10,656 everywhere: +₹2,921</td></tr><tr><td>Mumbai, Bengaluru at 330 / 630; Hyderabad, Ahmedabad up to 345 / 638</td><td>6 of 8 monthly exceptions used; listed in the workbook</td></tr><tr><td>Ahmedabad 5 Sep, 11 Sep, 24 Sep: earlier plan kept (647, 653, 640 cases)</td><td>Within 638 each needs an extra truck</td></tr><tr><td>Truck class not on the sheets: read from what each vehicle carried</td><td>HRPL’s cost −₹46,652</td></tr><tr><td>8 HRPL trips read as big trucks from their load alone</td><td>If small trucks: HRPL’s cost +₹2,576</td></tr><tr><td>HRPL loads above 638 (Bengaluru 729 and 723 cases)</td><td>Confirm one truck each</td></tr><tr><td>5 nights where HRPL’s own trucks break a rule the plan keeps</td><td>−₹89,686, counted in full</td></tr>
+</table>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Every point, in full and with what we need from HRPL, is in the workbook’s “Points for HRPL” sheet. HRPL's mail gives Rs 10,656 for a local trip. Each centre's own city fee is used (Mumbai 10,657, Bengaluru 10,282, Hyderabad 10,151, Ahmedabad 13,834), for HRPL's trips and the plan alike. At Rs 10,656 everywhere the saving would be Rs 6,49,941 (+Rs 2,921). HRPL's table: 1109 max 330, 2515 max 630. Mumbai and Bengaluru: every truck at most 330 / 630, with at most two small and two big trucks per centre in the month above that, never past 345 / 638. Hyderabad and Ahmedabad: 1109 at 330, up to 345 only where it removes a whole trip; 2515 up to 638. Above 330 / 630 in the plan: Mumbai 2 Sep small 333, 4 Sep small 334, 21 Sep big 632, 29 Sep big 632; Bengaluru 17 Sep big 635, 30 Sep big 638; small trucks Hyderabad 17 Sep 333; big trucks 631-638 Ahmedabad 17 Sep 631, Ahmedabad 19 Sep 633, Ahmedabad 29 Sep 637. On 5 Sep, 11 Sep, 24 Sep Ahmedabad keeps the plan shared earlier (big truck at 647, 653 and 640 cases, within the limit then in force: 682 to 19 Sep, 640 after). A plan within 638 needs an extra truck on a long lane and costs more than HRPL's own dispatch. Saving on these nights: 5 Sep Rs 2,079; 11 Sep Rs 1,560; 24 Sep Rs 0. HRPL's own truck carried a similar load on each. HRPL's sheets do not record which truck ran a trip. A vehicle number that carried more than 405 cases on any September night is a big truck on every night (74 of HRPL's trips read so; 27 of them leave the city and are priced at the 2515 rate). Loads on 31 Aug and 1 Sep are not used as proof. HRPL's cost changes by -Rs 46,652 (Mumbai and Bengaluru lower, Hyderabad and Ahmedabad higher). 8 HRPL trips carried 331-405 cases on a vehicle never seen above 405 and are read as big trucks from their load: Mumbai 8 Sep MH46DC7892 354; Mumbai 9 Sep MH46DC7892 368; Mumbai 13 Sep MH46DC7892 361; Mumbai 15 Sep MH46AF3866 345; Mumbai 17 Sep MH46AF3866 341; Bengaluru 22 Sep 4949 352; Ahmedabad 26 Sep GJ27TJ6318 Dry 402; Ahmedabad 29 Sep Dry 382. They may be small trucks loaded over their limit. If they were small trucks, HRPL's cost would change by Rs 2,576. HRPL trucks above 638 cases: Bengaluru 18 Sep 7431 729; Bengaluru 21 Sep 7431 723; Bengaluru 31 Aug 2021 679; Mumbai 26 Sep MH46BF0322 662; Ahmedabad 11 Sep MH46BM4553 653; Mumbai 18 Sep MH46BF8331 648; Ahmedabad 5 Sep MH46BF7743 647; Mumbai 26 Sep MH46BF0775 641; Ahmedabad 24 Sep MH46BM0275 640. 729 and 723 are beyond any truck in the fleet. The plan cannot copy them, so it may need a truck more than HRPL used on those nights. Bengaluru 18 Sep -Rs 47,189; Bengaluru 31 Aug -Rs 29,288; Mumbai 26 Sep -Rs 12,617; Mumbai 18 Sep -Rs 574; Bengaluru 21 Sep -Rs 18. On each, HRPL's own trucks break a rule the plan keeps (a load above the limit or two corridors on one truck). Counted against the saving in full (-Rs 89,686).</aside>
+</section>
+
+<section id="points-2" class="alt">
+<p class="eyebrow">Points for HRPL to confirm · 2 of 2</p>
+<h2>Data points to confirm</h2>
+<table class="compact">
+<tr class="head"><th style="width:62%">Point</th><th style="width:38%">Effect</th></tr>
+<tr><td>10 trips left out: spot, additional, special, not run</td><td>Out of both sides; listed in the workbook</td></tr><tr><td>Mumbai 8 Sep, 30 Sep: trips marked ‘Will confirm’ kept</td><td>Confirm they ran</td></tr><tr><td>31 Aug Ahmedabad: loads (AH-1, AH-2, BA) read with their vehicle</td><td>3 trips, not 6: the lower count</td></tr><tr><td>Hyderabad 2, 3, 4, 5 Sep not compared, as earlier</td><td>Can be added on request</td></tr><tr><td>Bengaluru 2 Sep, 8 Sep: one more big truck, fewer in total</td><td>Confirm a big truck is free</td></tr><tr><td>Hyderabad stop ceiling 9 (its own highest; never agreed)</td><td>Confirm</td></tr>
+</table>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>Every point, in full and with what we need from HRPL, is in the workbook’s “Points for HRPL” sheet. Night not in the comparison: 14 trips, 4,508 cases; Not run (no cases): 1 trip, 0 cases; Not run (postponed): 1 trip, 332 cases; Special delivery: 3 trips, 112 cases; Spot / additional vehicle: 5 trips, 233 cases. Listed trip by trip in the sheet 'Left out'. Left out of both sides, so they do not affect the saving. Mumbai 8 Sep 249 cases; Mumbai 30 Sep 219 cases: the sheet names no vehicle. Kept as regular trips on both sides. The sheet lists loads (AH-1, AH-2, BA) under three vehicles; they are read as part of the vehicle above them: 3 trips, not 6. 31 Aug and 1 Sep sheets have no trip-total column, so trips are split where the vehicle changes. The lower trip count keeps HRPL's cost, and the saving, lower. Hyderabad 2 Sep, Hyderabad 3 Sep, Hyderabad 4 Sep, Hyderabad 5 Sep are in the dispatch book (14 trips, 4,508 cases) but not in this comparison, as in the plan shared earlier. Not in the saving either way. The plan never uses more trucks in total than HRPL ran that night. On Bengaluru 2 Sep (4 big vs 3; 8 trucks vs 10); Bengaluru 8 Sep (4 big vs 3; 9 trucks vs 10) it uses one more big truck than HRPL ran that night (Bengaluru ran up to 6 big trucks on other nights). Assumes that big truck is free that night. Ceiling: Mumbai 8, Bengaluru 6, Hyderabad 9, Ahmedabad 16. Hyderabad's 9 is its own highest in the data; it was never agreed. None of HRPL's trips or the plan's exceeds it.</aside>
+</section>
+
+<section id="files" class="alt">
+<p class="eyebrow">In the folder</p>
+<h2>Everything needed to check each figure</h2>
+<div class="two">
+<div><h3>Workbook</h3><ul>
+<li>Overview and the changes from the plan shared earlier</li>
+<li>Day-wise summary and Local / OS split, in HRPL’s format</li>
+<li>Capacity check: plan loads and HRPL’s loads</li>
+<li>Every trip on both sides, its cost a formula on the rate card</li>
+<li>Points for HRPL, and every trip left out, with why</li></ul></div>
+<div><h3>Night by night</h3><ul>
+<li>A plan page for each centre and night, both sides on a map</li>
+<li>A loading sheet for each centre and night</li>
+<li>One network page with every night on it</li>
+<li>This deck as PDF and PowerPoint</li></ul></div>
+</div>
+<div class="footer"><p>HRPL · September 2026, re-optimised · Kentrix.ai</p><p class="pg"></p></div>
+<aside>The workbook, the night pages and this deck come from the same plan files and agree to the rupee.</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">← Release page</a><button id="prev">‹ Previous</button><span id="pos"></span>
+<button id="next">Next ›</button><button id="nb">Notes</button>
+<a href="../files/HRPL_September2026_Route_Optimisation_Deck.pdf">PDF</a>
+<a href="../files/HRPL_September2026_Route_Optimisation_Deck.pptx">PowerPoint</a></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);st.style.transform=`scale(${s})`;
+st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=(((innerHeight-46)-1080*s)/2)+'px';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((x,k)=>x.classList.toggle('on',k===i));
+document.getElementById('pos').textContent=(i+1)+' / '+S.length;const a=S[i].querySelector('aside');
+document.getElementById('notes').textContent=a?a.textContent:'';history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nb').onclick=()=>{const n=document.getElementById('notes');n.style.display=n.style.display==='block'?'none':'block';};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+if(e.key==='n'||e.key==='N')document.getElementById('nb').click();});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>

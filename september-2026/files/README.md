@@ -4,6 +4,7 @@ Each night and each centre, the trips HRPL ran (RKFL) set against an optimised p
 
 ## Start here
 
+- **`HRPL_September2026_Daily_Summary.xlsx`**: the day-level summary in HRPL's format - `Summary` (month, centres, local / outstation, rate card, truck capacity), `Day-wise Summary` (one row per day, all centres), `Day-wise by Centre`, `Local-OS Day-wise`, `Truck capacity` (every truck above 330 / 630, both sides, day by day), `Basis of figures` and `Points for HRPL`.
 - **`HRPL_September2026_Route_Optimisation.xlsx`**: `Overview`; `Changes vs earlier plan` (which nights changed from the September plan shared earlier, and why); HRPL's `Day-wise Summary Sep` and `Local-OS Sep`; `Capacity check` (truck loads in the plan, and HRPL's own trips above 330/345 and 630/638); the full working in `Centre-night` and `Trip-wise` (every trip on both sides, its cost a formula on the `Rate card`).
 - **`HRPL_September2026_Route_Optimisation_Deck.pdf`** and **`HRPL_September2026_Route_Optimisation_Deck.pptx`**: the summary deck - what changed from the plan shared earlier, truck loads on both sides, which nights changed, and the points for HRPL to confirm.
 - **Online:** https://alok-kentrix.github.io/HRPL_network_optimization/september-2026/ - the same files, the deck and every night page.
